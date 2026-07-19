@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>罗兴平 · 个人技术简介</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*,*::before,*::after{ margin:0; padding:0; box-sizing:border-box; }
+:root{
+  --bg:#0a0e17;
+  --bg2:#111827;
+  --surface:rgba(17,24,39,0.7);
+  --surface2:rgba(30,41,59,0.6);
+  --border:rgba(255,255,255,0.06);
+  --text:#e2e8f0;
+  --text2:#94a3b8;
+  --text3:#64748b;
+  --accent:#38bdf8;
+  --accent2:#818cf8;
+  --accent3:#22d3ee;
+  --green:#34d399;
+  --orange:#fb923c;
+  --pink:#f472b6;
+  --red:#f87171;
+  --glow-cyan:0 0 20px rgba(56,189,248,0.3),0 0 60px rgba(56,189,248,0.1);
+  --glow-indigo:0 0 20px rgba(129,140,248,0.3),0 0 60px rgba(129,140,248,0.1);
+  --radius:16px;
+  --radius-sm:10px;
+  --ease: cubic-bezier(0.22,1,0.36,1);
+}
+html{ scroll-behavior:smooth; scroll-padding-top:90px; background:var(--bg); }
+body{
+  font-family:'Noto Sans SC',-apple-system,sans-serif;
+  background:var(--bg); color:var(--text);
+  line-height:1.7; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar{ width:6px; }
+::-webkit-scrollbar-track{ background:var(--bg); }
+::-webkit-scrollbar-thumb{ background:var(--text3); border-radius:3px; }
+::-webkit-scrollbar-thumb:hover{ background:var(--accent); }
+
+/* Background ambient */
+body::before{
+  content:''; position:fixed; inset:0; z-index:-2;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%,rgba(56,189,248,0.04),transparent),
+    radial-gradient(ellipse 60% 80% at 80% 80%,rgba(129,140,248,0.04),transparent),
+    radial-gradient(ellipse 50% 50% at 50% 50%,rgba(34,211,238,0.02),transparent);
+}
+/* Dot grid */
+body::after{
+  content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,0.03) 1px,transparent 1px);
+  background-size:28px 28px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 30%,black 30%,transparent 70%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 30%,black 30%,transparent 70%);
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+.nav{
+  position:fixed; top:16px; left:50%; transform:translateX(-50%);
+  z-index:1000; width:auto; max-width:calc(100vw - 32px);
+  background:rgba(15,23,42,0.75);
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid var(--border);
+  border-radius:50px; padding:6px 8px;
+  box-shadow:0 8px 32px rgba(0,0,0,0.4);
+  transition:all 0.4s var(--ease);
+}
+.nav.scrolled{
+  background:rgba(15,23,42,0.9);
+  box-shadow:0 8px 40px rgba(0,0,0,0.6),var(--glow-cyan);
+}
+.nav-inner{ display:flex; align-items:center; gap:2px; }
+.nav-logo{
+  display:flex; align-items:center; gap:8px;
+  padding:8px 18px; text-decoration:none;
+  font-weight:700; font-size:0.92rem; letter-spacing:0.5px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+  white-space:nowrap; border-right:1px solid var(--border);
+  margin-right:6px;
+}
+.nav-links{ display:flex; align-items:center; gap:2px; list-style:none; }
+.nav-links a{
+  display:block; padding:8px 14px; text-decoration:none;
+  color:var(--text2); font-size:0.82rem; border-radius:40px;
+  transition:all 0.3s var(--ease); white-space:nowrap;
+  font-weight:500; position:relative; letter-spacing:0.3px;
+}
+.nav-links a:hover{ color:#fff; background:rgba(255,255,255,0.06); }
+.nav-links a.active{
+  color:#fff; background:rgba(56,189,248,0.15);
+  box-shadow:0 0 12px rgba(56,189,248,0.15);
+}
+.nav-hamburger{
+  display:none; background:none; border:none; color:var(--text);
+  font-size:1.4rem; cursor:pointer; padding:8px 12px; border-radius:40px;
+}
+@media (max-width:900px){
+  .nav-hamburger{ display:block; }
+  .nav-links{
+    display:none; position:absolute; top:calc(100% + 8px);
+    left:0; right:0; flex-direction:column;
+    background:rgba(15,23,42,0.95);
+    backdrop-filter:blur(20px);
+    border:1px solid var(--border); border-radius:20px;
+    padding:8px; box-shadow:0 16px 48px rgba(0,0,0,0.5);
+  }
+  .nav-links.open{ display:flex; }
+  .nav-links a{ padding:10px 16px; text-align:center; font-size:0.88rem; }
+  .nav-logo{ border-right:none; margin-right:0; font-size:0.85rem; }
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero{
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  padding:120px 24px 80px; position:relative; overflow:hidden;
+}
+.hero-canvas{ position:absolute; inset:0; z-index:0; }
+.hero-inner{
+  position:relative; z-index:1; max-width:1000px; width:100%;
+  display:flex; align-items:center; gap:48px;
+  flex-wrap:wrap; justify-content:center;
+}
+.hero-avatar-wrap{
+  position:relative; flex-shrink:0;
+}
+.hero-avatar-ring{
+  position:absolute; inset:-6px; border-radius:22px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));
+  animation:ringRotate 4s linear infinite; opacity:0.6;
+  filter:blur(2px);
+}
+@keyframes ringRotate{
+  0%{ filter:blur(2px) hue-rotate(0deg); }
+  100%{ filter:blur(2px) hue-rotate(360deg); }
+}
+.hero-avatar{
+  position:relative; width:170px; height:220px; border-radius:16px;
+  overflow:hidden; border:3px solid rgba(255,255,255,0.1);
+  background:var(--bg2);
+}
+.hero-avatar img{ width:100%; height:100%; object-fit:cover; display:block; }
+.hero-text{ flex:1; min-width:300px; }
+.hero-badge{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:6px 14px; border-radius:40px;
+  background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.2);
+  font-size:0.8rem; color:var(--accent); margin-bottom:20px;
+  font-family:'JetBrains Mono',monospace; letter-spacing:0.5px;
+}
+.hero-badge .dot{
+  width:7px; height:7px; border-radius:50%;
+  background:var(--green); animation:pulse-dot 2s infinite;
+}
+@keyframes pulse-dot{ 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+.hero-text h1{
+  font-size:3.2rem; font-weight:900; letter-spacing:3px;
+  background:linear-gradient(135deg,#fff 0%,#e2e8f0 40%,var(--accent) 70%,var(--accent2) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text; line-height:1.2; margin-bottom:6px;
+}
+.hero-text .tagline{
+  font-size:1.1rem; color:var(--text2); margin-bottom:8px;
+  font-weight:400; letter-spacing:2px;
+}
+.hero-text .bio{
+  font-size:0.95rem; color:var(--text3); margin-bottom:20px;
+  max-width:520px; line-height:1.8;
+}
+.hero-pills{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+.hero-pills span{
+  padding:6px 16px; border-radius:40px; font-size:0.8rem;
+  font-weight:500; letter-spacing:0.5px;
+  border:1px solid var(--border); color:var(--text2);
+  background:rgba(255,255,255,0.02);
+  transition:all 0.3s var(--ease);
+}
+.hero-pills span:hover{ border-color:var(--accent); color:#fff; background:rgba(56,189,248,0.08); }
+.hero-meta{
+  display:flex; flex-wrap:wrap; gap:14px 24px;
+  font-size:0.88rem; color:var(--text2);
+}
+.hero-meta span{ display:flex; align-items:center; gap:6px; }
+.hero-meta .icon{ font-size:1rem; }
+.hero-scroll{
+  position:absolute; bottom:32px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  color:var(--text3); font-size:0.72rem; letter-spacing:2px;
+  text-transform:uppercase; animation:bounce 2s infinite; z-index:1;
+}
+.hero-scroll .mouse{
+  width:22px; height:36px; border:2px solid var(--text3);
+  border-radius:12px; position:relative;
+}
+.hero-scroll .mouse::after{
+  content:''; position:absolute; top:6px; left:50%; transform:translateX(-50%);
+  width:3px; height:8px; background:var(--accent); border-radius:2px;
+  animation:scroll-wheel 1.5s infinite;
+}
+@keyframes scroll-wheel{ 0%{opacity:1;top:6px;} 100%{opacity:0;top:20px;} }
+@keyframes bounce{ 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(8px);} }
+
+@media (max-width:768px){
+  .hero-text h1{ font-size:2rem; }
+  .hero-avatar{ width:130px; height:170px; }
+}
+
+/* ============================================
+   SECTIONS
+   ============================================ */
+.section{ padding:80px 24px; position:relative; }
+.section-inner{ max-width:1100px; margin:0 auto; }
+.section-label{
+  text-align:center; margin-bottom:12px;
+}
+.section-label span{
+  font-family:'JetBrains Mono',monospace; font-size:0.75rem;
+  letter-spacing:3px; text-transform:uppercase;
+  color:var(--accent); padding:6px 16px;
+  border:1px solid rgba(56,189,248,0.2); border-radius:40px;
+  background:rgba(56,189,248,0.05);
+}
+.section-title{
+  text-align:center; margin-bottom:48px;
+}
+.section-title h2{
+  font-size:2.2rem; font-weight:800; letter-spacing:1px;
+  background:linear-gradient(135deg,#fff,var(--accent));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text; margin-bottom:8px;
+}
+.section-title .sub{
+  color:var(--text2); font-size:0.92rem; max-width:500px; margin:0 auto;
+}
+
+/* ============================================
+   STATS ROW
+   ============================================ */
+.stats-grid{
+  display:grid; grid-template-columns:repeat(6,1fr); gap:12px;
+  margin-bottom:48px;
+}
+@media (max-width:768px){ .stats-grid{ grid-template-columns:repeat(3,1fr); } }
+.stat-card{
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--radius); padding:22px 16px;
+  text-align:center; backdrop-filter:blur(10px);
+  transition:all 0.4s var(--ease); position:relative; overflow:hidden;
+}
+.stat-card::before{
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(56,189,248,0.4),transparent);
+  opacity:0; transition:opacity 0.4s var(--ease);
+}
+.stat-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(56,189,248,0.25);
+  box-shadow:0 12px 40px rgba(0,0,0,0.3),var(--glow-cyan);
+}
+.stat-card:hover::before{ opacity:1; }
+.stat-card .num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:2.2rem; font-weight:700;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text; line-height:1;
+}
+.stat-card .lbl{ font-size:0.78rem; color:var(--text3); margin-top:6px; }
+
+/* ============================================
+   ROLE CARDS GRID
+   ============================================ */
+.cards-grid{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:16px;
+}
+@media (max-width:400px){ .cards-grid{ grid-template-columns:1fr; } }
+.role-card{
+  display:block; text-decoration:none; color:inherit;
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--radius); padding:28px;
+  backdrop-filter:blur(10px);
+  transition:all 0.4s var(--ease); position:relative; overflow:hidden;
+  cursor:pointer;
+}
+.role-card::after{
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(56,189,248,0.06),transparent 40%);
+  opacity:0; transition:opacity 0.4s var(--ease);
+}
+.role-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(56,189,248,0.3);
+  box-shadow:0 20px 60px rgba(0,0,0,0.4),var(--glow-cyan);
+}
+.role-card:hover::after{ opacity:1; }
+.role-card .card-icon{
+  width:48px; height:48px; border-radius:14px; display:flex;
+  align-items:center; justify-content:center; font-size:1.5rem;
+  margin-bottom:16px; position:relative; z-index:1;
+  background:rgba(56,189,248,0.08);
+  border:1px solid rgba(56,189,248,0.15);
+}
+.role-card:nth-child(2) .card-icon{ background:rgba(52,211,153,0.08); border-color:rgba(52,211,153,0.15); }
+.role-card:nth-child(3) .card-icon{ background:rgba(129,140,248,0.08); border-color:rgba(129,140,248,0.15); }
+.role-card:nth-child(4) .card-icon{ background:rgba(251,146,60,0.08); border-color:rgba(251,146,60,0.15); }
+.role-card:nth-child(5) .card-icon{ background:rgba(244,114,182,0.08); border-color:rgba(244,114,182,0.15); }
+.role-card:nth-child(6) .card-icon{ background:rgba(248,113,113,0.08); border-color:rgba(248,113,113,0.15); }
+.role-card h3{ font-size:1.1rem; font-weight:700; margin-bottom:6px; position:relative; z-index:1; }
+.role-card .desc{ font-size:0.85rem; color:var(--text2); line-height:1.7; position:relative; z-index:1; margin-bottom:14px; }
+.role-card .tags{ display:flex; flex-wrap:wrap; gap:6px; position:relative; z-index:1; }
+.role-card .tags span{
+  padding:4px 12px; border-radius:20px; font-size:0.72rem;
+  font-weight:500; font-family:'JetBrains Mono',monospace;
+  background:rgba(255,255,255,0.03); color:var(--text3);
+  border:1px solid var(--border);
+}
+
+/* ============================================
+   TIMELINE
+   ============================================ */
+.timeline-section{ background:rgba(255,255,255,0.01); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.timeline{ position:relative; padding-left:40px; max-width:700px; margin:0 auto; }
+.timeline::before{
+  content:''; position:absolute; left:15px; top:0; bottom:0;
+  width:1px; background:linear-gradient(180deg,var(--accent),var(--accent2),transparent);
+}
+.tl-item{ position:relative; margin-bottom:36px; }
+.tl-item::before{
+  content:''; position:absolute; left:-29px; top:6px;
+  width:10px; height:10px; border-radius:50%;
+  background:var(--accent); box-shadow:0 0 12px var(--accent),0 0 24px rgba(56,189,248,0.3);
+}
+.tl-item:nth-child(even)::before{ background:var(--accent2); box-shadow:0 0 12px var(--accent2),0 0 24px rgba(129,140,248,0.3); }
+.tl-date{
+  font-family:'JetBrains Mono',monospace; font-size:0.75rem;
+  color:var(--accent); font-weight:600; margin-bottom:4px;
+  letter-spacing:1px;
+}
+.tl-title{ font-weight:700; font-size:1rem; margin-bottom:4px; }
+.tl-desc{ font-size:0.85rem; color:var(--text2); line-height:1.7; }
+
+/* ============================================
+   ROLE DETAIL PAGE
+   ============================================ */
+.role-detail{ display:none; }
+.role-detail.active{ display:block; }
+.role-header{
+  padding:140px 24px 56px; text-align:center;
+  position:relative; overflow:hidden;
+}
+.role-header::before{
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 30%,rgba(56,189,248,0.06),transparent);
+}
+.role-header h1{ font-size:2.4rem; font-weight:900; letter-spacing:2px; position:relative; }
+.role-header .role-sub{ color:var(--text2); margin-top:8px; font-size:0.95rem; position:relative; }
+.role-body{ max-width:960px; margin:0 auto; padding:0 24px 80px; }
+.back-link{
+  display:inline-flex; align-items:center; gap:6px;
+  color:var(--text2); text-decoration:none; font-size:0.88rem;
+  margin-bottom:24px; padding:8px 16px; border-radius:40px;
+  border:1px solid var(--border); transition:all 0.3s var(--ease);
+  background:var(--surface); backdrop-filter:blur(10px);
+}
+.back-link:hover{ color:#fff; border-color:var(--accent); background:rgba(56,189,248,0.08); }
+.highlight-box{
+  background:linear-gradient(135deg,rgba(56,189,248,0.05),rgba(129,140,248,0.05));
+  border:1px solid rgba(56,189,248,0.1); border-radius:var(--radius);
+  padding:22px 26px; margin-bottom:24px;
+}
+.highlight-box h4{ color:var(--accent); margin-bottom:8px; font-weight:600; }
+.highlight-box p{ color:var(--text2); font-size:0.9rem; line-height:1.8; }
+
+/* Skill groups */
+.skill-group{
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--radius); padding:24px 28px; margin-bottom:18px;
+  backdrop-filter:blur(10px);
+}
+.skill-group h3{ display:flex; align-items:center; gap:10px; font-size:1rem; color:#fff; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+.skill-bars{ display:grid; gap:14px; }
+.skill-bar{ display:flex; align-items:center; gap:14px; }
+.skill-bar .label{ width:130px; font-size:0.83rem; color:var(--text2); flex-shrink:0; font-weight:500; }
+.skill-bar .track{ flex:1; height:6px; background:rgba(255,255,255,0.05); border-radius:3px; overflow:hidden; }
+.skill-bar .fill{
+  height:100%; border-radius:3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transition:width 1.2s var(--ease); width:0;
+  box-shadow:0 0 8px rgba(56,189,248,0.4);
+}
+
+/* Project cards */
+.project-card{
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--radius); padding:24px 28px; margin-bottom:18px;
+  backdrop-filter:blur(10px); position:relative; overflow:hidden;
+  transition:all 0.4s var(--ease);
+}
+.project-card::before{
+  content:''; position:absolute; left:0; top:12px; bottom:12px;
+  width:3px; border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg,var(--accent),var(--accent2));
+}
+.project-card:hover{ border-color:rgba(56,189,248,0.2); box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+.project-card h3{ font-size:1.05rem; font-weight:700; margin-bottom:4px; color:#fff; }
+.project-card .meta{ font-size:0.78rem; color:var(--text3); margin-bottom:12px; display:flex; flex-wrap:wrap; gap:12px; font-family:'JetBrains Mono',monospace; }
+.project-card ul{ list-style:none; }
+.project-card ul li{ position:relative; padding-left:20px; margin-bottom:7px; font-size:0.87rem; color:var(--text2); line-height:1.7; }
+.project-card ul li::before{ content:'▸'; position:absolute; left:0; color:var(--accent); font-weight:700; }
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer{
+  text-align:center; padding:40px 24px; border-top:1px solid var(--border);
+  background:rgba(255,255,255,0.01);
+}
+.footer .name{ font-weight:700; font-size:1.1rem; color:#fff; }
+.footer .links{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
+.footer .links a{ color:var(--text3); text-decoration:none; font-size:0.85rem; transition:color 0.3s; }
+.footer .links a:hover{ color:var(--accent); }
+.footer .copy{ color:var(--text3); font-size:0.75rem; margin-top:10px; opacity:0.6; }
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+.fade-up{ opacity:0; transform:translateY(30px); transition:all 0.7s var(--ease); }
+.fade-up.visible{ opacity:1; transform:translateY(0); }
+.fade-up:nth-child(1){ transition-delay:0s; }
+.fade-up:nth-child(2){ transition-delay:0.1s; }
+.fade-up:nth-child(3){ transition-delay:0.2s; }
+.fade-up:nth-child(4){ transition-delay:0.3s; }
+.fade-up:nth-child(5){ transition-delay:0.4s; }
+.fade-up:nth-child(6){ transition-delay:0.5s; }
+
+/* Glow orb for detail pages */
+.glow-orb{
+  position:fixed; pointer-events:none; z-index:-1;
+  width:500px; height:500px; border-radius:50%;
+  background:radial-gradient(circle,rgba(56,189,248,0.06),transparent 70%);
+  transform:translate(-50%,-50%); transition:left 0.3s ease-out,top 0.3s ease-out;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width:768px){
+  .hero-text h1{ font-size:2rem; }
+  .hero{ padding:100px 16px 60px; min-height:auto; }
+  .section{ padding:48px 16px; }
+  .section-title h2{ font-size:1.5rem; }
+  .cards-grid{ grid-template-columns:1fr; }
+  .stats-grid{ grid-template-columns:repeat(3,1fr); gap:8px; }
+  .stat-card{ padding:16px 10px; }
+  .stat-card .num{ font-size:1.5rem; }
+  .role-header h1{ font-size:1.6rem; }
+  .role-body{ padding:0 16px 48px; }
+  .timeline{ padding-left:30px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Glow orb -->
+<div class="glow-orb" id="glowOrb"></div>
+
+<!-- ================================================
+     NAVIGATION
+     ================================================ -->
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" onclick="showHome();return false;">⚡ 罗兴平</a>
+    <button class="nav-hamburger" onclick="toggleNav()" aria-label="菜单">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" data-page="home" class="active" onclick="showHome();return false;">🏠 首页</a></li>
+      <li><a href="#" data-page="java" onclick="showRole('java');return false;">☕ Java</a></li>
+      <li><a href="#" data-page="python" onclick="showRole('python');return false;">🐍 Python</a></li>
+      <li><a href="#" data-page="cloud" onclick="showRole('cloud');return false;">☁️ 云计算</a></li>
+      <li><a href="#" data-page="go" onclick="showRole('go');return false;">🔵 Go</a></li>
+      <li><a href="#" data-page="devops" onclick="showRole('devops');return false;">⚙️ DevOps</a></li>
+      <li><a href="#" data-page="domestic" onclick="showRole('domestic');return false;">🇨🇳 国产化</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================================================
+     HOME PAGE
+     ================================================ -->
+<div id="page-home" class="role-detail active">
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <canvas class="hero-canvas" id="heroCanvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-avatar-wrap">
+      <div class="hero-avatar-ring"></div>
+      <div class="hero-avatar">
+        <img src="me.png" alt="罗兴平" onerror="this.parentElement.style.display='none';this.parentElement.previousElementSibling.style.display='none';">
+      </div>
+    </div>
+    <div class="hero-text">
+      <div class="hero-badge"><span class="dot"></span> Open to Opportunities</div>
+      <h1>罗兴平</h1>
+      <p class="tagline">企业级 IaaS 私有云平台 · 核心研发工程师</p>
+      <p class="bio">3.5 年云平台研发经验，专注云网络虚拟化与多架构适配方向。主导负载均衡、VPC 高可用、IPsec VPN 等 7+ 网络子系统从 0 到 1 交付，具备从底层虚拟化到上层分布式架构的全链路技术视野。</p>
+      <div class="hero-pills">
+        <span>Java 后端</span><span>Python Agent</span><span>Go 网络</span>
+        <span>云网络虚拟化</span><span>信创国产化</span><span>DevOps</span>
+      </div>
+      <div class="hero-meta">
+        <span><span class="icon">📞</span> 138-8669-4894</span>
+        <span><span class="icon">📧</span> 1601599195@qq.com</span>
+        <span><span class="icon">📍</span> 杭州</span>
+        <span><span class="icon">🎓</span> 数据科学与大数据技术 本科</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="mouse"></div>
+    向下滚动
+  </div>
+</section>
+
+<!-- Stats + Cards -->
+<section class="section" id="overview">
+  <div class="section-inner">
+    <div class="section-label"><span>OVERVIEW</span></div>
+    <div class="section-title">
+      <h2>技术方向总览</h2>
+      <p class="sub">六年技术方向全方位覆盖，点击任一领域查看详细简历</p>
+    </div>
+
+    <div class="stats-grid fade-up">
+      <div class="stat-card"><div class="num" data-count="3.5">0</div><div class="lbl">年工作经验</div></div>
+      <div class="stat-card"><div class="num" data-count="7">0</div><div class="lbl">独立交付模块</div></div>
+      <div class="stat-card"><div class="num" data-count="20">0</div><div class="lbl">主导交付版本</div></div>
+      <div class="stat-card"><div class="num" data-count="6">0</div><div class="lbl">技术方向覆盖</div></div>
+      <div class="stat-card"><div class="num" data-count="3">0</div><div class="lbl">国产 OS 适配</div></div>
+      <div class="stat-card"><div class="num" data-count="2">0</div><div class="lbl">CPU 架构适配</div></div>
+    </div>
+
+    <div class="cards-grid">
+      <a class="role-card fade-up" href="#" onclick="showRole('java');return false;">
+        <div class="card-icon">☕</div>
+        <h3>Java 软件开发工程师</h3>
+        <p class="desc">3.5 年 Java 核心开发，精通 Spring Boot + Spring Cloud 微服务体系，百万级 API 日调用的分布式系统实战。</p>
+        <div class="tags"><span>Spring Cloud</span><span>MyBatis</span><span>Redis</span><span>RabbitMQ</span><span>MySQL</span></div>
+      </a>
+      <a class="role-card fade-up" href="#" onclick="showRole('python');return false;">
+        <div class="card-icon">🐍</div>
+        <h3>Python 软件开发工程师</h3>
+        <p class="desc">主导 Python 2 → 3 平台级迁移，负责 KVM-Agent 和 MCloudLib 适配，百万行级代码兼容性改造。</p>
+        <div class="tags"><span>Python 2/3</span><span>KVM Agent</span><span>Libvirt</span><span>C 扩展</span><span>自动化</span></div>
+      </a>
+      <a class="role-card fade-up" href="#" onclick="showRole('cloud');return false;">
+        <div class="card-icon">☁️</div>
+        <h3>云计算研发工程师</h3>
+        <p class="desc">从 0 到 1 交付负载均衡、VPC 高可用、IPsec VPN 等 7+ 核心网络子系统，覆盖数千台物理机。</p>
+        <div class="tags"><span>VPC</span><span>负载均衡</span><span>IPsec VPN</span><span>VXLAN</span><span>SDN</span></div>
+      </a>
+      <a class="role-card fade-up" href="#" onclick="showRole('go');return false;">
+        <div class="card-icon">🔵</div>
+        <h3>Go 语言开发工程师</h3>
+        <p class="desc">VyOS 网络操作系统二次开发，实现 VPC 路由器 HA 脑裂检测与自愈，goroutine 并发编程实战。</p>
+        <div class="tags"><span>Go</span><span>VyOS</span><span>goroutine</span><span>HA</span><span>网络协议</span></div>
+      </a>
+      <a class="role-card fade-up" href="#" onclick="showRole('devops');return false;">
+        <div class="card-icon">⚙️</div>
+        <h3>DevOps / 平台工程工程师</h3>
+        <p class="desc">统筹 20+ 版本配置管理，编译 2h→1h（↓50%），日志定位 30min→5min，补丁升级全自动化。</p>
+        <div class="tags"><span>Jenkins</span><span>Docker</span><span>CMO</span><span>CI/CD</span><span>Ansible</span></div>
+      </a>
+      <a class="role-card fade-up" href="#" onclick="showRole('domestic');return false;">
+        <div class="card-icon">🇨🇳</div>
+        <h3>国产化技术适配工程师</h3>
+        <p class="desc">ARM/麒麟/OpenEuler 全栈适配，鲲鹏 Native 认证，GreatDB 零停机迁移，信创全链路实战。</p>
+        <div class="tags"><span>ARM</span><span>麒麟</span><span>OpenEuler</span><span>鲲鹏</span><span>GreatDB</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline -->
+<section class="section timeline-section">
+  <div class="section-inner">
+    <div class="section-label"><span>CAREER PATH</span></div>
+    <div class="section-title">
+      <h2>成长历程</h2>
+      <p class="sub">从底层虚拟化到上层分布式架构的技术演进之路</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item fade-up"><div class="tl-date">2026 上半年</div><div class="tl-title">ARM 麒麟 V11 全栈适配 & 鲲鹏 Native 认证</div><div class="tl-desc">完成 ARM 版麒麟 V11 和 OpenEuler 24.03 SP3 深度适配并通过验收；部署包优化至 5GB 以内，部署耗时下降 33%；完成 6 款服务器厂验；CMO 主导交付 12+ 版本。</div></div>
+      <div class="tl-item fade-up"><div class="tl-date">2025 下半年</div><div class="tl-title">日志系统 + 补丁升级 + 安全等保</div><div class="tl-desc">设计日志转储全链路方案，问题定位 30min→5min；独立设计补丁升级模块，10+ 步骤简化为一条命令；完成等保安全加固；编译优化 2h→1h（↓50%）。</div></div>
+      <div class="tl-item fade-up"><div class="tl-date">2025 上半年</div><div class="tl-title">麒麟 V10 适配 + 共享带宽 + 调度策略</div><div class="tl-desc">完成 x86 麒麟 V10 SP3 兼容性适配；独立设计并实现共享带宽服务 & 云主机调度策略；输出竞品分析/设计/接口三类文档。</div></div>
+      <div class="tl-item fade-up"><div class="tl-date">2024 下半年</div><div class="tl-title">网络虚拟化核心建设 + ARM 适配启动</div><div class="tl-desc">负载均衡 7 项特性从 0 到 1 交付；网卡防欺诈 + PVLAN 安全功能；VPC HA 脑裂检测；IPsec VPN 稳定性治理（30天零断连）；ARM 架构全栈适配启动。</div></div>
+      <div class="tl-item fade-up"><div class="tl-date">2023 下半年</div><div class="tl-title">云计算基础技术体系学习与构建</div><div class="tl-desc">系统学习 KVM 虚拟化、网络虚拟化（VLAN/VXLAN）、VyOS 网络操作系统、Go 语言；深入研究 MCloud 源码架构与消息驱动设计。</div></div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /page-home -->
+
+<!-- ================================================
+     JAVA ENGINEER
+     ================================================ -->
+<div id="page-java" class="role-detail">
+  <div class="role-header"><h1>☕ Java 软件开发工程师</h1><div class="role-sub">3.5 年 · Spring Cloud 微服务体系 · 企业级分布式系统</div></div>
+  <div class="role-body">
+    <a href="#" class="back-link" onclick="showHome();return false;">← 返回首页</a>
+    <div class="highlight-box"><h4>📌 核心竞争力</h4><p>深耕企业级 IaaS 私有云平台 Java 后端研发，精通 Spring Boot + Spring Cloud 微服务全链路，具备百万级 API 日调用的高并发异步消息驱动架构实战经验。独立交付 7+ 个分布式核心功能模块，有完整的架构设计→编码实现→上线运维全流程闭环能力。</p></div>
+    <div class="skill-group"><h3>🖥️ 核心语言与框架</h3><div class="skill-bars">
+      <div class="skill-bar"><span class="label">Java 8+</span><div class="track"><div class="fill" data-width="95%"></div></div></div>
+      <div class="skill-bar"><span class="label">Spring Boot/Cloud</span><div class="track"><div class="fill" data-width="92%"></div></div></div>
+      <div class="skill-bar"><span class="label">MyBatis / JPA</span><div class="track"><div class="fill" data-width="88%"></div></div></div>
+      <div class="skill-bar"><span class="label">JVM 调优 & GC</span><div class="track"><div class="fill" data-width="80%"></div></div></div>
+      <div class="skill-bar"><span class="label">设计模式</span><div class="track"><div class="fill" data-width="85%"></div></div></div>
+      <div class="skill-bar"><span class="label">JUC 并发编程</span><div class="track"><div class="fill" data-width="82%"></div></div></div>
+    </div></div>
+    <div class="skill-group"><h3>🗄️ 分布式中间件 & 数据库</h3><div class="skill-bars">
+      <div class="skill-bar"><span class="label">MySQL</span><div class="track"><div class="fill" data-width="90%"></div></div></div>
+      <div class="skill-bar"><span class="label">Redis</span><div class="track"><div class="fill" data-width="88%"></div></div></div>
+      <div class="skill-bar"><span class="label">RabbitMQ / Kafka</span><div class="track"><div class="fill" data-width="90%"></div></div></div>
+      <div class="skill-bar"><span class="label">GreatDB</span><div class="track"><div class="fill" data-width="80%"></div></div></div>
+      <div class="skill-bar"><span class="label">MongoDB / ClickHouse</span><div class="track"><div class="fill" data-width="55%"></div></div></div>
+    </div></div>
+    <div class="project-card"><h3>🏗️ 企业级云平台 · Java 分布式后端与网络子系统</h3><div class="meta">2024.01 – 至今 | Spring Boot + Spring Cloud + MyBatis + Redis + RabbitMQ</div><ul>
+      <li>主导负载均衡子系统全流程，交付 7 项企业级特性（HTTP→HTTPS 重定向、TCP 透传、HTTP/2.0、Gzip 压缩、IPv6 双栈、Cookie 会话保持、独享型主备 HA）</li>
+      <li>重构后端服务器组数据模型，实例网卡与监听器解耦实现复用，运维配置量降低 50%</li>
+      <li>使用 Redis 管理百万级会话状态 + RabbitMQ 异步处理健康检查，保障高并发下毫秒级响应</li>
+      <li>实现 Redis 延迟队列 + RabbitMQ 回调的分布式异步任务调度引擎，API 吞吐量提升 3 倍，P99 延迟降低 40%</li>
+      <li>采用策略模式实现网卡防欺诈两级控制；状态机 + 事件驱动实现 PVLAN 隔离策略实时生效</li>
+      <li>VPC 路由器主备高可用方案（双向心跳 + 自动故障转移），故障恢复从 30min 降至 30s 内</li>
+      <li>抽象工厂模式设计跨架构兼容层，一套代码同时构建 x86 + ARM 两套部署包</li>
+    </ul></div>
+    <div class="project-card"><h3>⚡ 平台 CI/CD 效能提升与补丁升级体系</h3><div class="meta">2024.06 – 至今 | Java + Maven + Jenkins + Docker + Shell</div><ul>
+      <li>增量编译 + 并行构建 + 分层缓存，全量编译 2h→1h（↓50%），部署包控制在 5GB 以内</li>
+      <li>补丁升级架构：SHA-256 校验 → MySQL 快照 → 执行升级 → 自动验证 → 异常回滚，全程自动化</li>
+      <li>统筹双产品线 20+ 版本配置管理，建立全链路变更追溯机制（100% 可回溯），零重大故障</li>
+    </ul></div>
+  </div>
+</div>
+
+<!-- ================================================
+     PYTHON ENGINEER
+     ================================================ -->
+<div id="page-python" class="role-detail">
+  <div class="role-header"><h1>🐍 Python 软件开发工程师</h1><div class="role-sub">平台级 Python 2→3 迁移 · KVM Agent 开发 · 自动化工具链</div></div>
+  <div class="role-body">
+    <a href="#" class="back-link" onclick="showHome();return false;">← 返回首页</a>
+    <div class="highlight-box"><h4>📌 核心竞争力</h4><p>主导 MCloud 云平台从 Python 2 到 Python 3 的全量代码迁移，涉及百万行级代码、C 扩展兼容性改造、依赖库替换。负责 KVM-Agent 与 MCloudLib 核心组件开发与维护，保障 Python 3 环境功能稳定性。具备 Python 在云计算基础设施层的深度应用经验。</p></div>
+    <div class="skill-group"><h3>🐍 Python 技术栈</h3><div class="skill-bars">
+      <div class="skill-bar"><span class="label">Python 3</span><div class="track"><div class="fill" data-width="90%"></div></div></div>
+      <div class="skill-bar"><span class="label">Python 2→3 迁移</span><div class="track"><div class="fill" data-width="92%"></div></div></div>
+      <div class="skill-bar"><span class="label">C 扩展兼容</span><div class="track"><div class="fill" data-width="78%"></div></div></div>
+      <div class="skill-bar"><span class="label">Shell 脚本</span><div class="track"><div class="fill" data-width="85%"></div></div></div>
+      <div class="skill-bar"><span class="label">自动化工具开发</span><div class="track"><div class="fill" data-width="88%"></div></div></div>
+    </div></div>
+    <div class="skill-group"><h3>💻 虚拟化与底层</h3><div class="skill-bars">
+      <div class="skill-bar"><span class="label">KVM / Libvirt</span><div class="track"><div class="fill" data-width="80%"></div></div></div>
+      <div class="skill-bar"><span class="label">QEMU</span><div class="track"><div class="fill" data-width="70%"></div></div></div>
+      <div class="skill-bar"><span class="label">云主机生命周期</span><div class="track"><div class="fill" data-width="85%"></div></div></div>
+      <div class="skill-bar"><span class="label">Ceph 分布式存储</span><div class="track"><div class="fill" data-width="65%"></div></div></div>
+    </div></div>
+    <div class="project-card"><h3>🔄 Python 2 → Python 3 平台级迁移</h3><div class="meta">2024 下半年 – 2025 | 核心负责人</div><ul>
+      <li>完成 KVM-Agent 和 MCloudLib 的升级适配工作，成功将 Python 2 代码升级到 Python 3</li>
+      <li>在 Python 3 上完成基本功能调试，保障核心 Agent 组件功能稳定性</li>
+      <li>处理 C 扩展兼容性问题：分析 Python 3 运行环境，识别兼容性问题和性能瓶颈</li>
+      <li>完成依赖库版本审查与替换，输出《依赖适配报告》</li>
+      <li>设计并执行覆盖核心功能的测试用例，对发现的问题完成修复并回归验证</li>
+      <li>持续维护及保障 Python 3 功能稳定性，输出环境配置、代码变更、测试方案文档</li>
+    </ul></div>
+    <div class="project-card"><h3>🖥️ KVM-Agent 虚拟化组件维护与优化</h3><div class="meta">2024 – 至今 | 开发 & 维护</div><ul>
+      <li>负责 KVM-Agent 核心组件日常维护，保障云主机生命周期管理（创建/启停/迁移/快照）功能稳定</li>
+      <li>配合 ARM 架构适配，修改平台核心组件的 Python 代码，进行代码重构和优化</li>
+      <li>解决 ARM 与 x86 在指令集、内存管理方面的差异，确保核心服务在 ARM 架构上高效运行</li>
+      <li>编写单元测试与集成测试，核心计算模块代码覆盖率达 80%+</li>
+    </ul></div>
+  </div>
+</div>
+
+<!-- ================================================
+     CLOUD COMPUTING
+     ================================================ -->
+<div id="page-cloud" class="role-detail">
+  <div class="role-header"><h1>☁️ 云计算研发工程师</h1><div class="role-sub">云网络虚拟化 · 负载均衡 · VPC 高可用 · SDN · IaaS 平台</div></div>
+  <div class="role-body">
+    <a href="#" class="back-link" onclick="showHome();return false;">← 返回首页</a>
+    <div class="highlight-box"><h4>📌 核心竞争力</h4><p>3.5 年企业级 IaaS 私有云平台核心研发经验，专注云网络虚拟化方向。从计算（云主机生命周期/调度策略）、存储（云盘/快照/多后端对接）到网络（负载均衡/VPC/安全组/IPsec VPN）三大核心子系统均有实际开发与维护经验。能从 KVM 虚拟化原理、VXLAN 隧道封装、RabbitMQ 消息总线架构等底层视角理解平台运行机制。</p></div>
+    <div class="skill-group"><h3>🌐 云网络核心技术</h3><div class="skill-bars">
+      <div class="skill-bar"><span class="label">VPC / SDN</span><div class="track"><div class="fill" data-width="90%"></div></div></div>
+      <div class="skill-bar"><span class="label">负载均衡 L4/L7</span><div class="track"><div class="fill" data-width="92%"></div></div></div>
+      <div class="skill-bar"><span class="label">IPsec VPN</span><div class="track"><div class="fill" data-width="88%"></div></div></div>
+      <div class="skill-bar"><span class="label">VLAN / VXLAN</span><div class="track"><div class="fill" data-width="85%"></div></div></div>
+      <div class="skill-bar"><span class="label">PVLAN 隔离</span><div class="track"><div class="fill" data-width="85%"></div></div></div>
+      <div class="skill-bar"><span class="label">VyOS 网络系统</span><div class="track"><div class="fill" data-width="82%"></div></div></div>
+    </div></div>
+    <div class="project-card"><h3>🏗️ 云网络虚拟化平台 — 全栈网络能力建设</h3><div class="meta">2024.01 – 至今 | 网络模块核心研发 | Java + Go + VyOS + RabbitMQ</div><ul>
+      <li><strong>负载均衡全链路升级：</strong>主导 7 项核心能力从 0 到 1 交付，覆盖 HTTP→HTTPS 重定向、TCP 透传、HTTP/2.0、IPv6 双栈、数据压缩、Cookie 会话保持（植入/重写双模式）、独享型主备高可用，合入 MCloud V3.3.2 面向全量客户发布</li>
+      <li><strong>网络安全纵深防御：</strong>实现网卡防欺诈模式（ARP 验证 + IP-MAC 绑定校验），支持全局开关 + 单云主机例外两级策略；PVLAN 二层隔离，零漏洞通过红蓝对抗</li>
+      <li><strong>VPC 路由器高可用：</strong>设计主备高可用方案，冗余路由器 + 自动故障检测 + 流量无缝切换，故障恢复从人工 30min+ 降至自动 30s 内；Go 语言实现脑裂检测与自愈逻辑</li>
+      <li><strong>IPsec VPN 稳定性治理：</strong>梳理全生命周期，识别 5 类不稳定根因并修复，新增连接级监控告警，连续运行 30 天零断连，覆盖华为/华三/思科多厂商兼容</li>
+      <li><strong>共享带宽 & 调度策略：</strong>独立完成共享带宽服务架构设计与编码；分析 OpenStack/ZStack 调度方案，设计多维过滤 + 权重打分调度模型</li>
+    </ul></div>
+  </div>
+</div>
+
+<!-- ================================================
+     GO DEVELOPER
+     ================================================ -->
+<div id="page-go" class="role-detail">
+  <div class="role-header"><h1>🔵 Go 语言开发工程师</h1><div class="role-sub">VyOS 网络操作系统 · 高可用脑裂检测 · 并发编程</div></div>
+  <div class="role-body">
+    <a href="#" class="back-link" onclick="showHome();return false;">← 返回首页</a>
+    <div class="highlight-box"><h4>📌 核心竞争力</h4><p>使用 Go 语言进行 VyOS 开源网络操作系统的二次开发（MCloud-Vyos 项目），实现 VPC 路由器高可用脑裂检测与自愈逻辑。掌握 goroutine + channel 并发编程模型，能独立完成网络服务功能开发与优化。具备 Go 在网络基础设施层的实际工程应用经验。</p></div>
+    <div class="skill-group"><h3>🔵 Go 技术栈</h3><div class="skill-bars">
+      <div class="skill-bar"><span class="label">Go 语言基础</span><div class="track"><div class="fill" data-width="82%"></div></div></div>
+      <div class="skill-bar"><span class="label">goroutine/channel</span><div class="track"><div class="fill" data-width="80%"></div></div></div>
+      <div class="skill-bar"><span class="label">并发编程</span><div class="track"><div class="fill" data-width="78%"></div></div></div>
+      <div class="skill-bar"><span class="label">网络协议开发</span><div class="track"><div class="fill" data-width="80%"></div></div></div>
+      <div class="skill-bar"><span class="label">VyOS 系统</span><div class="track"><div class="fill" data-width="85%"></div></div></div>
+      <div class="skill-bar"><span class="label">Linux 系统编程</span><div class="track"><div class="fill" data-width="82%"></div></div></div>
+    </div></div>
+    <div class="project-card"><h3>🔐 VPC 路由器高可用 — 脑裂检测与自愈</h3><div class="meta">2024 下半年 | 独立开发 | MCLOUDIIRQ-146</div><ul>
+      <li>使用 Go 语言实现 VPC 路由器高可用组脑裂检测逻辑（VyOS 项目）</li>
+      <li>双节点心跳检测 → 判定脑裂 → 自动隔离 → 恢复通知，消除 HA 场景下最棘手的双主冲突问题</li>
+      <li>配合 VPC 路由器主备高可用方案，实现故障恢复从人工 30min+ 降至自动 30s 内</li>
+      <li>实现主备切换全程可视化：健康状态监控 → 切换触发 → 告警通知 → 切换确认，形成闭环</li>
+    </ul></div>
+    <div class="project-card"><h3>📚 MCloud-Vyos 网络服务流程掌握与开发</h3><div class="meta">2023 下半年 – 至今 | 学习 & 开发</div><ul>
+      <li>系统学习 Go 编程语言：静态类型、短变量声明、多返回值、goroutine 和 channel 并发编程</li>
+      <li>深入理解 MCloud-Vyos 项目网络服务流程：路由配置、防火墙设置、VPN 连接建立等关键网络功能</li>
+      <li>掌握 VyOS 系统编译、启动和相关服务功能流程</li>
+      <li>能独立进行 MCloud-Vyos 项目的功能开发和优化，提升项目稳定性和功能完备性</li>
+      <li>深入理解 VPC 路由器高级网络服务：防火墙、路由表、源进源出、组播路由、OSPF、IPSec、端口转发、负载均衡、端口镜像、NetFlow</li>
+    </ul></div>
+  </div>
+</div>
+
+<!-- ================================================
+     DEVOPS
+     ================================================ -->
+<div id="page-devops" class="role-detail">
+  <div class="role-header"><h1>⚙️ DevOps / 平台工程工程师</h1><div class="role-sub">CI/CD 效能优化 · 配置管理 · 日志系统 · 安全合规</div></div>
+  <div class="role-body">
+    <a href="#" class="back-link" onclick="showHome();return false;">← 返回首页</a>
+    <div class="highlight-box"><h4>📌 核心竞争力</h4><p>作为 CMO 配置管理负责人，统筹双产品线 20+ 版本全生命周期管理。擅长编译构建优化、部署流程重构、日志系统建设和安全合规加固。具备将工程效能指标量化并持续改进的能力，推动团队研发效率持续提升。</p></div>
+    <div class="skill-group"><h3>🚀 DevOps 技术栈</h3><div class="skill-bars">
+      <div class="skill-bar"><span class="label">Git / 版本控制</span><div class="track"><div class="fill" data-width="92%"></div></div></div>
+      <div class="skill-bar"><span class="label">Jenkins CI/CD</span><div class="track"><div class="fill" data-width="88%"></div></div></div>
+      <div class="skill-bar"><span class="label">Maven 构建</span><div class="track"><div class="fill" data-width="88%"></div></div></div>
+      <div class="skill-bar"><span class="label">Docker 容器化</span><div class="track"><div class="fill" data-width="80%"></div></div></div>
+      <div class="skill-bar"><span class="label">Ansible 自动化</span><div class="track"><div class="fill" data-width="75%"></div></div></div>
+      <div class="skill-bar"><span class="label">Shell 脚本</span><div class="track"><div class="fill" data-width="85%"></div></div></div>
+    </div></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:20px;">
+      <div class="stat-card"><div class="num">50%↓</div><div class="lbl">编译时长</div></div>
+      <div class="stat-card"><div class="num">33%↓</div><div class="lbl">部署耗时</div></div>
+      <div class="stat-card"><div class="num">83%↓</div><div class="lbl">日志定位</div></div>
+      <div class="stat-card"><div class="num">60%↓</div><div class="lbl">日志 CPU</div></div>
+    </div>
+    <div class="project-card"><h3>⚡ 编译与部署效能提升</h3><div class="meta">2024.06 – 至今 | CMO 配置管理负责人</div><ul>
+      <li>定位 Maven 全量编译热点（依赖重复解析 + 单线程构建），实施增量编译 + 并行模块构建 + 分层缓存，全量编译从 2h 降至 1h（↓50%）</li>
+      <li>Maven dependency:analyze 识别冗余依赖并逐模块裁剪，部署包体积控制在 5GB 以内</li>
+      <li>Shell 脚本重构部署流程（预加载 + 并行解压 + 配置模板渲染），部署耗时从 30min 压缩至 20min（↓33%）</li>
+      <li>完成白牌版本编译流程适配，支持多版本并行交付</li>
+    </ul></div>
+    <div class="project-card"><h3>📋 配置管理体系（CMO）</h3><div class="meta">2024.06 – 至今 | CMO 负责人</div><ul>
+      <li>统筹管理 MCloud + MCMP 双产品线，对代码、配置项、部署脚本、环境参数等全资产实施集中纳管</li>
+      <li>建立变更追溯机制：需求单 → 代码提交 → 构建产物 → 测试报告 → 上线确认，全链路 100% 可回溯</li>
+      <li>任期内主导交付 20+ 个版本（MCMP V1.0.7~V1.1.2；MCloud V3.4.4P02~V3.4.7P02），零重大故障</li>
+    </ul></div>
+    <div class="project-card"><h3>📝 日志系统 & 补丁升级 & 等保合规</h3><div class="meta">2025 – 2026 | 方案设计 & 核心开发</div><ul>
+      <li>日志采集→转储→集中存储全链路方案，多维度检索，问题定位 30min→5min，CPU 开销降低 60%</li>
+      <li>补丁升级架构：SHA-256 校验 → 快照 → 升级 → 验证 → 回滚，10+ 手动步骤简化为一条命令</li>
+      <li>完成等保安全加固：配置加固、访问控制增强、审计日志完善，推动安全能力体系化建设</li>
+      <li>独立完成 6 款服务器型号厂验（长城飞腾/云尖/中兴），输出兼容性与性能评估报告</li>
+    </ul></div>
+  </div>
+</div>
+
+<!-- ================================================
+     DOMESTIC ADAPTATION
+     ================================================ -->
+<div id="page-domestic" class="role-detail">
+  <div class="role-header"><h1>🇨🇳 国产化技术适配工程师</h1><div class="role-sub">ARM 全栈适配 · 麒麟/OpenEuler · 鲲鹏 Native 认证 · GreatDB 迁移</div></div>
+  <div class="role-body">
+    <a href="#" class="back-link" onclick="showHome();return false;">← 返回首页</a>
+    <div class="highlight-box"><h4>📌 核心竞争力</h4><p>信创政策驱动下，主导云平台从 x86 单一架构向 x86 + ARM 双架构演进。完成麒麟 V10/V11 + OpenEuler 三款国产操作系统深度适配，通过华为鲲鹏 Native 兼容性认证，独立主导 GreatDB 数据库平滑迁移（业务零回退）。具备国产化全链路完整项目经验。</p></div>
+    <div class="skill-group"><h3>🖥️ 国产化适配技术栈</h3><div class="skill-bars">
+      <div class="skill-bar"><span class="label">ARM 架构适配</span><div class="track"><div class="fill" data-width="92%"></div></div></div>
+      <div class="skill-bar"><span class="label">麒麟 V10/V11</span><div class="track"><div class="fill" data-width="90%"></div></div></div>
+      <div class="skill-bar"><span class="label">OpenEuler</span><div class="track"><div class="fill" data-width="88%"></div></div></div>
+      <div class="skill-bar"><span class="label">鲲鹏生态</span><div class="track"><div class="fill" data-width="85%"></div></div></div>
+      <div class="skill-bar"><span class="label">GreatDB</span><div class="track"><div class="fill" data-width="85%"></div></div></div>
+      <div class="skill-bar"><span class="label">飞腾 / 长城</span><div class="track"><div class="fill" data-width="75%"></div></div></div>
+    </div></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:20px;">
+      <div class="stat-card"><div class="num">2</div><div class="lbl">CPU 架构</div></div>
+      <div class="stat-card"><div class="num">3</div><div class="lbl">国产 OS</div></div>
+      <div class="stat-card"><div class="num">1</div><div class="lbl">鲲鹏认证</div></div>
+      <div class="stat-card"><div class="num">5+</div><div class="lbl">技术文档</div></div>
+      <div class="stat-card"><div class="num">6</div><div class="lbl">厂验服务器</div></div>
+      <div class="stat-card"><div class="num">0</div><div class="lbl">迁移回退</div></div>
+    </div>
+    <div class="project-card"><h3>🖥️ ARM 架构全栈适配</h3><div class="meta">2024.06 – 至今 | 适配技术负责人</div><ul>
+      <li>分三阶段推进：基础平台适配 → VPC 路由器镜像适配 → 高级网络服务适配</li>
+      <li>建立 ARM 兼容性矩阵：逐一验证 Python 依赖库、Java JNI 调用、二进制工具链与 ARM 指令集兼容性</li>
+      <li>对不兼容的 C 扩展和汇编代码进行重写或替代选型</li>
+      <li>编写 ARM 交叉编译工具链，实现一套代码同时构建 x86 + ARM 两套部署包</li>
+      <li>两个版本合入主线（V3.3.1P01/P02），ARM 平台全部核心功能与 x86 对齐，无能力降级</li>
+      <li>性能对比测试：ARM 平台网络吞吐量达到 x86 的 95%+，满足生产环境要求</li>
+    </ul></div>
+    <div class="project-card"><h3>🐧 国产操作系统兼容矩阵</h3><div class="meta">2025 上半年 – 2026 上半年 | 适配技术负责人</div><ul>
+      <li><strong>银河麒麟 V10 SP3（x86_64）：</strong>全面分析兼容性，识别平台特性问题，依赖库版本审查与替换，输出《兼容性问题清单》《依赖适配报告》</li>
+      <li><strong>银河麒麟 V11（ARM）：</strong>完成全栈适配、性能调优及功能验证，所有核心模块稳定运行，顺利通过内部验收</li>
+      <li><strong>OpenEuler 24.03 SP3（x86_64）：</strong>深度适配，完成全部功能验证与集成测试，系统兼容性与性能指标均达到预期</li>
+    </ul></div>
+    <div class="project-card"><h3>🏅 鲲鹏 Native 兼容性认证 & GreatDB 迁移</h3><div class="meta">2025 – 2026 | 独立主导</div><ul>
+      <li>完成平台与华为鲲鹏处理器全栈兼容性测试，覆盖计算、存储、网络、管理四大子系统，获得 Native 兼容性认证证书</li>
+      <li>GreatDB 平滑迁移覆盖单节点 + 主-从高可用两种模式，自动化脚本将集群搭建从 2h 压缩至 15min</li>
+      <li>全量功能回归测试零故障、零回退，适配目标按期圆满达成</li>
+    </ul></div>
+  </div>
+</div>
+
+<!-- ================================================
+     FOOTER
+     ================================================ -->
+<footer class="footer">
+  <div class="name">罗兴平</div>
+  <div class="links">
+    <a href="mailto:1601599195@qq.com">📧 邮箱</a>
+    <a href="https://github.com/luoxingping" target="_blank">🔗 GitHub</a>
+    <a href="https://github.com/luoxingping/ping_blog" target="_blank">📝 Blog</a>
+    <span style="color:var(--text3);">📞 138-8669-4894</span>
+    <span style="color:var(--text3);">📍 杭州</span>
+  </div>
+  <div class="copy">© 2026 · Java · Python · Cloud Computing · Go · DevOps · 国产化适配</div>
+</footer>
+
+<!-- ================================================
+     SCRIPTS
+     ================================================ -->
+<script>
+// ===================== PAGE ROUTING =====================
+function showRole(role) {
+  document.querySelectorAll('.role-detail').forEach(p => p.classList.remove('active'));
+  var page = document.getElementById('page-' + role);
+  if (page) page.classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  var link = document.querySelector('[data-page="' + role + '"]');
+  if (link) link.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.getElementById('navLinks').classList.remove('open');
+  // Update hash
+  if (history.pushState) { history.pushState(null, null, '#' + role); }
+  // Animate skill bars
+  setTimeout(animateVisibleBars, 200);
+}
+
+function showHome() {
+  document.querySelectorAll('.role-detail').forEach(p => p.classList.remove('active'));
+  var home = document.getElementById('page-home');
+  if (home) home.classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  var link = document.querySelector('[data-page="home"]');
+  if (link) link.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.getElementById('navLinks').classList.remove('open');
+  if (history.pushState) { history.pushState(null, null, '#'); }
+  // Animate skill bars on home (if any)
+  setTimeout(animateVisibleBars, 200);
+}
+
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// ===================== SKILL BAR ANIMATION =====================
+function animateVisibleBars() {
+  document.querySelectorAll('.role-detail.active .fill[data-width]').forEach(function(fill) {
+    var w = fill.getAttribute('data-width');
+    fill.style.width = '0%';
+    requestAnimationFrame(function() {
+      requestAnimationFrame(function() {
+        fill.style.width = w;
+      });
+    });
+  });
+}
+
+// ===================== SCROLL REVEAL =====================
+var revealObserver = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Animate number counters
+      entry.target.querySelectorAll('.num[data-count]').forEach(function(numEl) {
+        animateNumber(numEl);
+      });
+    }
+  });
+}, { threshold: 0.2, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-up').forEach(function(el) { revealObserver.observe(el); });
+
+// Also observe role detail skill groups
+var skillObserver = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.fill[data-width]').forEach(function(fill) {
+        var w = fill.getAttribute('data-width');
+        fill.style.width = '0%';
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            fill.style.width = w;
+          });
+        });
+      });
+      skillObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+// Start observing all skill groups
+document.querySelectorAll('.skill-group').forEach(function(g) { skillObserver.observe(g); });
+
+// ===================== NUMBER COUNTER =====================
+function animateNumber(el) {
+  if (el.dataset.animated) return;
+  el.dataset.animated = '1';
+  var target = parseFloat(el.getAttribute('data-count'));
+  var isFloat = el.getAttribute('data-count').includes('.');
+  var duration = 1500;
+  var startTime = performance.now();
+
+  function update(now) {
+    var elapsed = now - startTime;
+    var progress = Math.min(elapsed / duration, 1);
+    // Ease out cubic
+    var eased = 1 - Math.pow(1 - progress, 3);
+    var current = target * eased;
+    if (isFloat) {
+      el.textContent = current.toFixed(1);
+    } else {
+      el.textContent = Math.floor(current);
+    }
+    if (progress < 1) {
+      requestAnimationFrame(update);
+    } else {
+      el.textContent = el.getAttribute('data-count');
+    }
+  }
+  requestAnimationFrame(update);
+}
+
+// Animate stats on load if visible
+setTimeout(function() {
+  document.querySelectorAll('#page-home.active .num[data-count]').forEach(function(numEl) {
+    var rect = numEl.getBoundingClientRect();
+    if (rect.top < window.innerHeight) animateNumber(numEl);
+  });
+}, 300);
+
+// ===================== NAV SCROLL EFFECT =====================
+window.addEventListener('scroll', function() {
+  var nav = document.getElementById('navbar');
+  if (window.scrollY > 20) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+});
+
+// ===================== GLOW ORB FOLLOW =====================
+var glowOrb = document.getElementById('glowOrb');
+var mouseX = 0, mouseY = 0;
+var orbX = 0, orbY = 0;
+document.addEventListener('mousemove', function(e) {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+function animateOrb() {
+  orbX += (mouseX - orbX) * 0.06;
+  orbY += (mouseY - orbY) * 0.06;
+  glowOrb.style.left = orbX + 'px';
+  glowOrb.style.top = orbY + 'px';
+  requestAnimationFrame(animateOrb);
+}
+animateOrb();
+
+// ===================== ROLE CARD HOVER EFFECT =====================
+document.querySelectorAll('.role-card').forEach(function(card) {
+  card.addEventListener('mousemove', function(e) {
+    var rect = card.getBoundingClientRect();
+    var x = e.clientX - rect.left;
+    var y = e.clientY - rect.top;
+    card.style.setProperty('--mx', x + 'px');
+    card.style.setProperty('--my', y + 'px');
+  });
+});
+
+// ===================== HERO CANVAS PARTICLES =====================
+(function() {
+  var canvas = document.getElementById('heroCanvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var particles = [];
+  var w, h;
+
+  function resize() {
+    w = canvas.width = canvas.offsetWidth;
+    h = canvas.height = canvas.offsetHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  for (var i = 0; i < 60; i++) {
+    particles.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 2 + 0.5,
+      alpha: Math.random() * 0.5 + 0.2
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    particles.forEach(function(p, i) {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(56,189,248,' + p.alpha + ')';
+      ctx.fill();
+
+      // Draw connections
+      for (var j = i + 1; j < particles.length; j++) {
+        var dx = p.x - particles[j].x;
+        var dy = p.y - particles[j].y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 100) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = 'rgba(56,189,248,' + (0.08 * (1 - dist / 100)) + ')';
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ===================== HASH ROUTING ON LOAD =====================
+(function() {
+  var hash = window.location.hash.replace('#', '');
+  if (hash && ['java','python','cloud','go','devops','domestic'].includes(hash)) {
+    showRole(hash);
+  }
+})();
+
+// Close mobile nav on outside click
+document.addEventListener('click', function(e) {
+  var nav = document.getElementById('navLinks');
+  if (nav.classList.contains('open') && !e.target.closest('.nav')) {
+    nav.classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>
